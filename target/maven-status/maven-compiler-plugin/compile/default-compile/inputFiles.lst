@@ -1,5 +1,10 @@
+D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\repository\UserRepository.java
 D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\DemoApplication.java
+D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\dto\LoginRequest.java
+D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\controller\AuthController.java
+D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\service\AuthService.java
 D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\model\User.java
 D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\controller\UserController.java
 D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\model\Address.java
+D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\utilities\util.java
 D:\mexico\proyectos\Chakray\src\main\java\com\example\demo\service\UserService.java

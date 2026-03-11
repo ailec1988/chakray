@@ -1,61 +1,24 @@
 package com.example.demo.service;
-import com.example.demo.model.Address;
 import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
 import org.springframework.stereotype.Service;
-import jakarta.annotation.PostConstruct;
-import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import com.example.demo.utilities.util;
 
 @Service
 public class UserService {
 
-    private final List<User> users = new ArrayList<>();
+    private final UserRepository userRepository;
 
-    @PostConstruct
-    public void init() {
-
-        users.add(new User(
-                UUID.randomUUID(),
-                "user1@mail.com",
-                "user1",
-                "+1 55 555 555 55",
-                "7c4a8d09ca3762af61e59520943dc26494f8941b",
-                "AARR990101XXX",
-                LocalDateTime.of(2026,1,1,0,0),
-                List.of(
-                        new Address(1,"workaddress","street No. 1","UK"),
-                        new Address(2,"homeaddress","street No. 2","AU")
-                )
-        ));
-
-        users.add(new User(
-                UUID.randomUUID(),
-                "user2@mail.com",
-                "user2",
-                "+1 55 555 555 56",
-                "password",
-                "BBBB990101XXX",
-                LocalDateTime.of(2026,1,2,0,0),
-                List.of()
-        ));
-
-        users.add(new User(
-                UUID.randomUUID(),
-                "user3@mail.com",
-                "user3",
-                "+1 55 555 555 57",
-                "password",
-                "CCCC990101XXX",
-                LocalDateTime.of(2026,1,3,0,0),
-                List.of()
-        ));
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     public List<User> getUsers(String sortedBy) {
         if (sortedBy == null || sortedBy.isBlank())
-            return users;
+            return userRepository.findAll();
         Comparator<User> comparator = switch (sortedBy) {
             case "email" -> Comparator.comparing(User::getEmail);
             case "id" -> Comparator.comparing(User::getId);
@@ -66,29 +29,30 @@ public class UserService {
             default -> null;
         };
         if (comparator == null)
-            return users;
-        return users.stream()
+            return userRepository.findAll();
+        return userRepository.findAll().stream()
                 .sorted(comparator)
                 .collect(Collectors.toList());
     }
 
     public List<User> getFilteredUsers(String filter){
-        if (filter.isBlank())throw new IllegalArgumentException("Filter cannot be empty");
-        Stream<User> stream = users.stream();
+        if (filter.isBlank())throw new IllegalArgumentException("Filter no puede estar vacio");
+        Stream<User> stream = userRepository.findAll().stream();
         stream = stream.filter(user -> applyFilter(user, filter));      
         return stream.toList();
     }
 
     private boolean applyFilter(User user, String filter) {
         String operator;
-        if (filter.contains("co")) operator = "co";
-        else if (filter.contains("eq")) operator = "eq";
-        else if (filter.contains("sw")) operator = "sw";
-        else if (filter.contains("ew")) operator = "ew";
+        if (filter.contains(" co ")) operator = "co";
+        else if (filter.contains(" eq ")) operator = "eq";
+        else if (filter.contains(" sw ")) operator = "sw";
+        else if (filter.contains(" ew ")) operator = "ew";
         else throw new IllegalArgumentException("Invalid operator");
-        String[] parts = filter.split(operator);
-        String field = parts[0];
-        String value = parts[1];
+        int opIndex = filter.indexOf(" " + operator + " ");
+        if (opIndex == -1) throw new IllegalArgumentException("Formato de filtro invalido");
+        String field = filter.substring(0, opIndex).trim();
+        String value = filter.substring(opIndex + operator.length() + 2).trim(); // +2 para os espaços
         String fieldValue = switch (field) {
             case "email" -> user.getEmail();
             case "id" -> user.getId().toString();
@@ -96,7 +60,7 @@ public class UserService {
             case "phone" -> user.getPhone();
             case "tax_id" -> user.getTaxId();
             case "created_at" -> user.getCreatedAt().toString();
-            default -> throw new IllegalArgumentException("Invalid filter field");
+            default -> throw new IllegalArgumentException("Campo de fltro invalido");
         };
         return switch (operator) {
             case "co" -> fieldValue.contains(value);
@@ -108,8 +72,30 @@ public class UserService {
     }
 
     public User createUser(User user) {
-        users.add(user);
+        Optional<User> existing = userRepository.findByTaxId(user.getTaxId());
+        if (existing.isPresent()) {
+            throw new IllegalArgumentException("taxId ya existe!");
+        }
+        user.setPassword(util.encrypt(user.getPassword()));
+        userRepository.insert(user);
         return user;
+    }
+
+    public User updateUser(String id, User updatedUser) {
+        Optional<User> userOpt = userRepository.findById(id);
+        if (userOpt.isEmpty()) return null;
+        User user = userOpt.get();
+        user.setEmail(updatedUser.getEmail());
+        user.setName(updatedUser.getName());
+        user.setPhone(updatedUser.getPhone());
+        user.setPassword(util.encrypt(updatedUser.getPassword()));
+        //taxid y address
+        userRepository.update(user);
+        return user;
+    }
+
+    public boolean deleteUser(String id) {
+        return userRepository.delete(id);
     }
 
 }
