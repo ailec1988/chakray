@@ -1,0 +1,45 @@
+[
+  {
+    "id": "e7d9f6a1-8b2d-4a7f-9f10-1b2c3d4e5f60",
+    "email": "user1@mail.com",
+    "username": "user1",
+    "phone": "+1 55 555 555 55",
+    "password": "7c4a8d09ca3762af61e59520943dc26494f8941b",
+    "rfc": "AARR990101XXX",
+    "createdAt": "2026-01-01T00:00:00",
+    "addresses": [
+      {
+        "id": 1,
+        "type": "workaddress",
+        "street": "street No. 1",
+        "country": "UK"
+      },
+      {
+        "id": 2,
+        "type": "homeaddress",
+        "street": "street No. 2",
+        "country": "AU"
+      }
+    ]
+  },
+  {
+    "id": "f3c1d8b4-7e12-4b9e-8c01-2a3b4c5d6e71",
+    "email": "user2@mail.com",
+    "username": "user2",
+    "phone": "+1 55 555 555 56",
+    "password": "password",
+    "rfc": "BBBB990101XXX",
+    "createdAt": "2026-01-02T00:00:00",
+    "addresses": []
+  },
+  {
+    "id": "a9b2c3d4-e5f6-47a8-9b10-3c4d5e6f7a82",
+    "email": "user3@mail.com",
+    "username": "user3",
+    "phone": "+1 55 555 555 57",
+    "password": "password",
+    "rfc": "CCCC990101XXX",
+    "createdAt": "2026-01-03T00:00:00",
+    "addresses": []
+  }
+]
