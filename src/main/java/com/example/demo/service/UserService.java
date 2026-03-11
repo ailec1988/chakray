@@ -6,8 +6,6 @@ import jakarta.annotation.PostConstruct;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.Comparator;
-import java.util.List;
 import java.util.stream.Stream;
 
 @Service
@@ -108,4 +106,10 @@ public class UserService {
             default -> false;
         };
     }
+
+    public User createUser(User user) {
+        users.add(user);
+        return user;
+    }
+
 }

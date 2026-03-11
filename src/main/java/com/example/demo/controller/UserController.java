@@ -22,4 +22,8 @@ public class UserController {
                     return userService.getFilteredUsers(filter);
                 return userService.getUsers(sortedBy);
     }
+    @PostMapping
+    public User createUser(@RequestBody User user) {
+        return userService.createUser(user);
+    }
 }
