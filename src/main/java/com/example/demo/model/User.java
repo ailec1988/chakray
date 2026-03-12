@@ -21,6 +21,10 @@ public class User {
     private String createdAt;
     private List<Address> addresses;
 
+
+    public User() {
+        this.id = UUID.randomUUID();
+    }
     public User(String email, String name, String phone,
                 String password, String taxId, LocalDateTime createdAt,
                 List<Address> addresses) {

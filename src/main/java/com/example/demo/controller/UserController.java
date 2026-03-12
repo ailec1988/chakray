@@ -42,13 +42,18 @@ public class UserController {
     public ResponseEntity<List<User>> getUsers(
             @RequestParam(required = false) String filter,
             @RequestParam(required = false) String sortedBy) {
-        List<User> users;
-        if (filter != null) {
-            users = userService.getFilteredUsers(filter);
-        } else {
-            users = userService.getUsers(sortedBy);
-        }
-        return ResponseEntity.ok(users); // 200
+                try {
+                     List<User> users;
+                    if (filter != null) {
+                        users = userService.getFilteredUsers(filter);
+                    } else {
+                        users = userService.getUsers(sortedBy);
+                    }
+                    return ResponseEntity.ok(users); // 200                        
+                    } catch (Exception e) {
+                        return ResponseEntity.status(400).body(null); // 400
+                    }
+       
     }
 
     // -----------------------
@@ -70,8 +75,13 @@ public class UserController {
     )
     @PostMapping
     public ResponseEntity<User> createUser(@RequestBody User user) {
+        try{
         User createdUser = userService.createUser(user);
         return ResponseEntity.status(201).body(createdUser); // 201
+        }
+        catch (Exception e) {
+            return ResponseEntity.status(400).body(null);
+        }
     }
 
     // -----------------------

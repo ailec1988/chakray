@@ -49,6 +49,7 @@ public class UserService {
         else if (filter.contains(" sw ")) operator = "sw";
         else if (filter.contains(" ew ")) operator = "ew";
         else throw new IllegalArgumentException("Invalid operator");
+        
         int opIndex = filter.indexOf(" " + operator + " ");
         if (opIndex == -1) throw new IllegalArgumentException("Formato de filtro invalido");
         String field = filter.substring(0, opIndex).trim();
