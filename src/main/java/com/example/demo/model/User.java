@@ -68,5 +68,6 @@ public class User {
         this.phone = phone;
     }
     public void setPassword(String password) { this.password = password; }
-
+    public void setTaxId(String taxId){this.taxId = taxId;}
+    public void setAddresses( List<Address>  addresses){this.addresses = addresses;}
 }

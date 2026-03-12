@@ -84,12 +84,19 @@ public class UserService {
     public User updateUser(String id, User updatedUser) {
         Optional<User> userOpt = userRepository.findById(id);
         if (userOpt.isEmpty()) return null;
+        if(!updatedUser.getTaxId().equals(userOpt.get().getTaxId())){
+            Optional<User> existing = userRepository.findByTaxId(updatedUser.getTaxId());
+            if (existing.isPresent()) {
+                throw new IllegalArgumentException("taxId ya existe!");
+            }
+        }
         User user = userOpt.get();
+        user.setTaxId(updatedUser.getTaxId());
         user.setEmail(updatedUser.getEmail());
         user.setName(updatedUser.getName());
         user.setPhone(updatedUser.getPhone());
         user.setPassword(util.encrypt(updatedUser.getPassword()));
-        //taxid y address
+        user.setAddresses(updatedUser.getAddresses());
         userRepository.update(user);
         return user;
     }
